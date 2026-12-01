@@ -1,7 +1,7 @@
 # Base image of the C core (CI job c-core and execution/Dockerfile). WEB-363: Ubuntu 26.04 with everything from apt
 # (NetCDF 4.9.3, formerly compiled from source with ansible). Not 24.04: its MPICH 4.2.0 is built against PMIx but its
 # mpiexec does not speak PMIx, so every rank runs alone ("rank 0 of 1").
-FROM ubuntu:26.04@sha256:c098726dd9b9733f3e885f8de0ef375206a311b0a317eadc40d347b1115fb944
+FROM ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV LANG=C.UTF-8
