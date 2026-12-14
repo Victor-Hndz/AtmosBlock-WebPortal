@@ -17,7 +17,10 @@ allowBuilds:
   # De Jest 30 (jest-resolve): el postinstall (napi-postinstall) comprueba el binario nativo, que llega
   # como dependencia opcional por plataforma, y solo si falta lo descarga del registro.
   unrs-resolver: false
-# GHSA-g3hv-75wg-m249 (minimatch < 11.0.1, denegación de servicio): solo llega por Jest (glob 10 y 13, test-exclude)
-# y no hay parche en las ramas 9 ni 10. Quitar cuando Jest traiga minimatch ≥ 11.0.1.
+# Solo llegan por Jest (glob 10 y 13 de @jest/reporters y test-exclude), sin parche en sus ramas. Quitar cuando Jest
+# traiga las versiones corregidas: minimatch GHSA-g3hv-75wg-m249 (< 11.0.1) y GHSA-3924-r96c-gp9w (11.0.6–11.0.9);
+# glob GHSA-qxr8-q827-836c (13.0.5–14.0.5), GHSA-c6wh-w8c3-cv3g (≤ 14.0.5) y GHSA-3g3m-2fjr-6pw4 (9.0.0–13.0.6).
+# Jest solo usa la función glob() con nombre, igual en glob 14 (también en CommonJS).
 overrides:
-  "minimatch@>=7.0.0 <11.0.1": 11.0.9
+  "minimatch@>=7.0.0 <11.0.10": 11.0.12
+  "glob@>=9.0.0 <14.0.6": 14.0.6
