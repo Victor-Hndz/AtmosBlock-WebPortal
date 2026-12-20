@@ -41,14 +41,14 @@ def nombre(modelo, fecha):
 
 def reducir(da, factor):
     """Metros, longitudes en [−180, 180), hemisferio norte y nodos cada 1,25° de la rejilla de 0,25°."""
-    z = da * factor
-    z = z.assign_coords(longitude=((z.longitude + 180) % 360) - 180).sortby("longitude").sortby("latitude",
-                                                                                                ascending=False)
-    if not (np.allclose(np.diff(z.latitude), -0.25) and np.allclose(np.diff(z.longitude), 0.25)):
+    z = da.assign_coords(longitude=((da.longitude + 180) % 360) - 180)
+    if not all(np.allclose(np.diff(np.sort(c)), 0.25) for c in (z.latitude, z.longitude)):
         raise ValueError("se esperaba la rejilla de 0,25° de ECMWF open data")
     lat = np.arange(90, -0.01, -RESOLUCION)
     lon = np.arange(-180, 180 - 0.01, RESOLUCION)
-    return z.sel(latitude=lat, longitude=lon).transpose("number", "step", "latitude", "longitude")
+    # Primero los nodos y después la cuenta: el campo global (3,3 GB con 50 miembros) se carga una vez y no se copia
+    z = z.sel(latitude=lat, longitude=lon) * factor
+    return z.transpose("number", "step", "latitude", "longitude")
 
 
 def validar(z):
