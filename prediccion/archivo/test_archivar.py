@@ -6,6 +6,7 @@ import io
 import pathlib
 import sys
 import tempfile
+import tracemalloc
 import types
 import unittest
 from unittest import mock
@@ -53,6 +54,14 @@ class Reducir(unittest.TestCase):
     def test_rechaza_rejilla_que_no_es_0_25(self):
         with self.assertRaises(ValueError):
             archivar.reducir(campo_025().isel(latitude=slice(None, None, 2)), factor=1.0)
+
+    def test_no_copia_el_campo_global_entero(self):
+        # El 19-12-2026 el runner (16 GB) se apagó dos veces al reducir: con 50 miembros el pico era de unos 17 GB.
+        campo = campo_025()
+        tracemalloc.start()
+        self.addCleanup(tracemalloc.stop)
+        archivar.reducir(campo, factor=1.0)
+        self.assertLess(tracemalloc.get_traced_memory()[1], campo.nbytes / 2)
 
 
 class Validar(unittest.TestCase):
